@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hommlie B2B Client Dashboard Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hommlie-teal': '#1C9381',
+                        'hommlie-light-teal': '#4AC2AF',
+                        'hommlie-dark-blue': '#2E5A8D',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-panel {
+            background: linear-gradient(135deg, #2E5A8D, #4AC2AF);
+        }
+        .error-message {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            height: 0;
+            overflow: hidden;
+        }
+        .error-message.visible {
+            opacity: 1;
+            height: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 antialiased min-h-screen flex flex-col md:flex-row">
+
+    <div class="gradient-panel text-white w-full md:w-1/2 p-8 flex items-center justify-center min-h-[30vh] md:min-h-screen">
+        <div class="max-w-md text-center md:text-left">
+            <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">
+                Welcome to Hommlie
+            </h1>
+        </div>
+    </div>
+
+    <div class="w-full md:w-1/2 p-6 flex items-center justify-center min-h-[70vh] md:min-h-screen">
+        <div id="login-card" class="bg-white p-8 md:p-12 rounded-xl shadow-2xl w-full max-w-sm transform transition-all hover:shadow-3xl">
+            
+            <div class="flex flex-col items-center mb-8">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-hommlie-teal">
+                    <path d="M4 21V11C4 8.79086 5.79086 7 8 7H16C18.2091 7 20 8.79086 20 11V21M8 3V7M16 3V7M10 16H14M7 11H17M7 21H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h2 class="text-2xl font-bold text-gray-800 mt-2">Hommlie</h2>
+                <p class="text-xs text-hommlie-teal mt-1">Your Hygiene Partner</p>
+            </div>
+
+            <form id="login-form">
+                <h3 id="form-title" class="text-xl font-semibold text-gray-800 mb-6 text-center">Client Registration </h3> 
+                
+                <div class="mb-6">
+                    <input type="text" id="username" name="username" placeholder="Username"
+                           class="w-full p-3 border-2 rounded-lg text-gray-700 focus:outline-none focus:border-hommlie-light-teal transition duration-150 ease-in-out"
+                           required>
+                    <p id="username-error" class="error-message text-red-500 text-sm mt-1">
+                        Username is required
+                    </p>
+                </div>
+
+                <div class="mb-8">
+                    <input type="password" id="password" name="password" placeholder="Password"
+                           class="w-full p-3 border-2 rounded-lg text-gray-700 focus:outline-none focus:border-hommlie-light-teal transition duration-150 ease-in-out"
+                           required>
+                    <p id="password-error" class="error-message text-red-500 text-sm mt-1">
+                        Password is required
+                    </p>
+                </div>
+
+                <button type="submit" id="submit-button"
+                        class="w-full bg-hommlie-teal text-white font-semibold p-3 rounded-lg hover:bg-hommlie-light-teal transition duration-300 ease-in-out shadow-lg transform hover:scale-[1.01]">
+                    Login
+                </button>
+            </form>
+            
+            <div id="message-box" class="mt-6 p-4 rounded-lg hidden text-center"></div>
+
+        </div>
+    </div>
+
+    <script>
+    const form = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username'); 
+    const passwordInput = document.getElementById('password');
+    const usernameError = document.getElementById('username-error'); 
+    const passwordError = document.getElementById('password-error');
+    const messageBox = document.getElementById('message-box');
+
+    function showMessage(message, type = 'info') {
+        messageBox.textContent = message;
+        messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700', 'bg-gray-100', 'text-gray-700');
+        
+        if (type === 'error') {
+            messageBox.classList.add('bg-red-100', 'text-red-700');
+        } else if (type === 'success') {
+            messageBox.classList.add('bg-green-100', 'text-green-700');
+        } else {
+             messageBox.classList.add('bg-gray-100', 'text-gray-700');
+        }
+    }
+
+    function hideFieldErrors() {
+        usernameError.classList.remove('visible');
+        usernameInput.classList.remove('border-red-500');
+        passwordError.classList.remove('visible');
+        passwordInput.classList.remove('border-red-500');
+        messageBox.classList.add('hidden');
+    }
+
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        hideFieldErrors(); 
+
+        let isValid = true;
+        
+        if (usernameInput.value.trim() === '') {
+            usernameError.classList.add('visible');
+            usernameInput.classList.add('border-red-500');
+            isValid = false;
+        }
+
+        if (passwordInput.value.trim() === '') {
+            passwordError.classList.add('visible');
+            passwordInput.classList.add('border-red-500');
+            isValid = false;
+        }
+
+        if (!isValid) {
+            showMessage('Please enter your username and password.', 'error');
+            return;
+        }
+
+        const formData = new FormData(this);
+        
+        showMessage('Attempting direct login...', 'info'); 
+        
+        fetch('register.php', { 
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.text().then(text => Promise.reject({error: 'Server error. Check console and PHP logs.'}));
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                showMessage(data.message || 'Login successful!', 'success');
+                if (data.redirect) {
+                     window.location.href = data.redirect;
+                }
+            } else {
+                showMessage(data.error, 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Fetch Error:', error);
+            showMessage(error.error || 'A network error occurred.', 'error');
+        });
+    });
+    
+    usernameInput.addEventListener('input', hideFieldErrors);
+    passwordInput.addEventListener('input', hideFieldErrors);
+    </script>
+</body>
+</html>
